@@ -148,13 +148,6 @@ public class Fingerprint extends CordovaPlugin {
         sendSuccess(callbackContext, intent);
     }
 
-    // A reload destroys every outstanding JS callback, so release the slot or later prompts would
-    // all be rejected. The abandoned callback is not settled: the JS side that owned it is gone.
-    @Override
-    public void onReset() {
-        this.mBiometricActivityCallbackContext.set(null);
-    }
-
     private void sendSuccess(CallbackContext callbackContext, Intent intent) {
         if (intent != null && intent.getExtras() != null) {
             sendSuccess(callbackContext, intent.getExtras().getString(PromptInfo.SECRET_EXTRA));
